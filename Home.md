@@ -12,6 +12,8 @@ What I've learned so far...
 
 ## GIT
 
+This [[page|test]] was pushed from ubuntu.
+
 ## CLI
 
 
