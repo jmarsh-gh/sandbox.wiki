@@ -1,5 +1,7 @@
-# Javascript
+## Javascript
 
-# Github
+## Github
 
-# Cheatsheets
+## Algorithms
+
+## Cheatsheets
