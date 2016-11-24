@@ -9,3 +9,5 @@
 ## Algorithms
 
 ## Cheatsheets
+
+* [[Shortcuts]]
