@@ -4,8 +4,9 @@
 ## Sublime
 
 |Command|ShortCut|
-|---|---|
+|:---:|:---:|
 |Highlight line|				Ctrl+L|
+|Split Selection into lines|Ctrl+shift+L|
 |Comment Line(s)| 				Ctrl + /|
 |Duplicate line|				Ctrl+shift+D|
 |Delete line|					Ctrl+shift+k|
@@ -28,5 +29,8 @@
 |New bookmark|					Ctrl+f2|
 |Next bookmark|				f2|
 |Previous bookmark|			shift+f2|
-|Open file| 					Ctrl+P|
+|Open file (Fuzzy Logic Search)| 					Ctrl+P|
+|Search for named Function|Ctrl+P+@ (Can type filename before @)|
+|Search for String|Ctrl+P+#|
+|Go to line|Ctrl+P then filename:line num|
 
