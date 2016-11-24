@@ -3,6 +3,8 @@
 
 ## Sublime
 
+|Command|ShortCut|
+|---|---|
 |Highlight line|				Ctrl+L|
 |Comment Line(s)| 				Ctrl + /|
 |Duplicate line|				Ctrl+shift+D|
