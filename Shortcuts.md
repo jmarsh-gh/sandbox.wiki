@@ -9,6 +9,7 @@
 |Split Selection into lines|	Ctrl+shift+L|
 |Comment Line(s)| 				Ctrl + /|
 |Duplicate line|				Ctrl+shift+D|
+|Select multiple iterations|	Ctrl+D|
 |Delete line|					Ctrl+shift+k|
 |Indent (works on group)|		Ctrl+]|
 |Unindent| 						Ctrl+[|
