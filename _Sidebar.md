@@ -3,6 +3,7 @@
 ## Javascript
 
 * [[DOM|DOM]]
+* [[DOM Manipulation]]
 * [[DOM Events]]
 
 ## Github
