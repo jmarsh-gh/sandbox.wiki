@@ -4,7 +4,8 @@
 
 https://help.github.com/articles/adding-links-to-wikis/
 
-    function cbFunc(value){
+```javascript
+function cbFunc(value){
 	for(var x = 0; x < holdString.length; x++){
 		alert(holdString[x]);
 		if(value === holdString[x]){
@@ -17,4 +18,5 @@ https://help.github.com/articles/adding-links-to-wikis/
 	}
 	return false;
 }
-document.write(bool);
+document.write(bool); 
+```
