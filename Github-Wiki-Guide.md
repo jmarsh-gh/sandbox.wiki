@@ -6,6 +6,8 @@ https://help.github.com/articles/adding-links-to-wikis/
 
 https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#code
 
+To escape any code (markdown, js and so on) either use a tab or 4 spaces.
+
 ### Add an image to wiki from Github repository (change sandbox when using different repo):
 
     [[https://github.com/jmarsh-gh/sandbox/blob/master/img/img_name.png|alt=error]]
