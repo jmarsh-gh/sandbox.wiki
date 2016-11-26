@@ -35,3 +35,9 @@
 |Search for String|				Ctrl+P+#|
 |Go to line|					Ctrl+P then filename:line num|
 								Ctrl + shift + P
+
+## Github
+
+Add an image to wiki from Github repository (change sandbox when using different repo):
+
+[[https://github.com/jmarsh-gh/sandbox/blob/master/img/img_name.png|alt=error]]
