@@ -44,9 +44,21 @@ Before any DOM element selection, manipulation or events can occur, the HTML out
 
 Notice that the CSS and JS are linked externally. This is best practice when using larger scripts.
 
+`<input type="number">` creates an input field with up & down arrows to choose numbers.
+
 In preparation for selection and manipulation, each HTML element has been given an appropriate id.
 
-Spans
+When selecting only part of a larger HTML element, use the `<span></span>` element.
+
+The span element allows parts of an element to be wrapped for selection, without changing the layout of the page.
+
+Using a span and an id for each score means one h1 element can be used to create the line on the page, but the individual scores can be selected and manipulated.
+
+```html
+<h1><span id="p1Display">0</span> to <span id="p2Display">0</span></h1>
+```
+
+selecting p span
 
 ## Full JS Script
 
@@ -108,4 +120,87 @@ numInput.addEventListener("change", function(){
 
 ## Updating The Score
 
-The two scores need to be updated whenever either player button is clicked.
+The two scores need to be updated whenever either player button is clicked. 
+
+The buttons and displayed score need to be selected (see the HTML outline above):
+
+```javascript
+var p1Button = document.querySelector("#p1");
+var p2Button = document.getElementById("p2");
+var p1Display = document.querySelector("#p1Display");
+var p2Display = document.querySelector("#p2Display");
+```
+
+Note: the p2Button uses getElementById purely for variety and practice.
+
+Once these are selected a click event listener is added to each button. The event listener updates the corresponding score using the textContent property of the Element object. 
+
+```javascript
+var p1Score = 0;
+var p2Score = 0;
+
+p1Button.addEventListener("click", function(){
+	p1Score++;
+	p1Display.textContent = p1Score;
+});
+
+p2Button.addEventListener("click", function(){
+	p2Score++;
+	p2Display.textContent = p2Score;
+});
+```
+
+The score is kept by the p1Score and p2Score variables which are incremented using the ++ operator. Every click increments the respective score by one, before the score displayed on the page is updated using the .textContent.
+
+Currently the scores are incremented as many times as the buttons are clicked. The score buttons need to be disabled when winning score is reached.
+
+## Game Over Man
+
+First set variables for game over and the winning score (functionality to change this will be added later).
+
+```javascript
+var gameOver = false;
+var winningScore = 5;
+```
+
+The game over state is given its own boolean variable because it will be used to disable both score buttons once the winning score is reached by either. This saves code as otherwise both scores would have to be compared in both event listeners (see below for alternative) 
+
+To disable both buttons when the winning score is reached, two conditionals are added to the event listener. 
+
+The first `if(!gameOver)` means the code runs only if gameOver is false.
+
+The second `if(p1Score === winningScore)` tests the updated score after it has been incremented. If the winning score has been reached, gameOver is changed to true. 
+
+```javascript
+p1Button.addEventListener("click", function(){
+	if(!gameOver){
+		p1Score++;
+		if(p1Score === winningScore){
+			gameOver = true;
+		}
+		p1Display.textContent = p1Score;
+	}
+});
+
+p2Button.addEventListener("click", function(){
+	if(!gameOver){
+		p2Score++;
+		if(p2Score === winningScore){
+			gameOver = true;
+		}
+		p2Display.textContent = p2Score;
+	}
+});
+```
+
+Alternatively an "AND" statement could be used inside each event listener to compare both scores to the winning score.
+
+```javascript
+p1Button.addEventListener("click", function(){
+	if(p1Score !== winningScore && p2Score !== winningScore){
+		p1Score++;
+		p1Display.textContent = p1Score;
+	}
+}); 
+```
+This method will not be used as 'if(p2Score === winningScore)' will still be needed later to highlight the winning score green. If two conditions are still needed, using the gameOver boolean is much shorter.
