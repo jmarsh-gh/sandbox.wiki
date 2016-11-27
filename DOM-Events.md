@@ -10,12 +10,12 @@ The callback function only runs when the selected button is clicked.
 
 It is important to remember to first select the element to be manipulated, before running the event listener.
 
-	```javascript
-	var h1 = document.querySelector("h1"); 
-	h1.addEventListener("click", function(){
-		h1.style.background = "orange";
-	});
-	```
+```javascript
+var h1 = document.querySelector("h1"); 
+h1.addEventListener("click", function(){
+	h1.style.background = "orange";
+});
+```
 
 In this example, the click event listener is added to the first h1 element on the page. When this h1 element is clicked, its background turns orange.
 
