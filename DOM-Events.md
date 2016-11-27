@@ -54,7 +54,7 @@ Using DOM Events to toggle classes is a very common and important principle. Thi
 
 Note that `isPurple = !isPurple` sets isPurple to the opposite of its previous boolean value. This is essential for when the button is next clicked.
 
-AN easier way to achive the above is to create a predefined class and use the classList and toggle methods:
+An easier way to achive the above is to create a predefined CSS class and use the classList and toggle methods:
 
 ```javascript
 	var btn = document.querySelector("button");
@@ -63,7 +63,7 @@ AN easier way to achive the above is to create a predefined class and use the cl
 	})
 ```
 
-The predefined class being:
+The predefined CSS class being:
 
 ```
 	.bgpurple {
@@ -71,6 +71,11 @@ The predefined class being:
 	}
 ```
 
+You can view the class being toggled live in the Chrome Developer Console.
+
+## Related Pages
+
+[[Score_Keeper]]
 
 
 
