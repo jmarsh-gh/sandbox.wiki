@@ -156,7 +156,7 @@ Currently the scores are incremented as many times as the buttons are clicked. T
 
 ## Game Over Man
 
-First set variables for game over and the winning score (functionality to change this will be added later).
+Set variables for game over and the winning score (functionality to change winning score will be added later).
 
 ```javascript
 var gameOver = false;
@@ -203,4 +203,78 @@ p1Button.addEventListener("click", function(){
 	}
 }); 
 ```
-This method will not be used as 'if(p2Score === winningScore)' will still be needed later to highlight the winning score green. If two conditions are still needed, using the gameOver boolean is much shorter.
+This method will not be used because `if(p2Score === winningScore)` will still be needed later to highlight the winning score green. If two conditions are still needed anyway, using the gameOver boolean is much shorter.
+
+## Highlight The Winning Score
+
+Add a predefined CSS class to the winning score once it is reached. 
+
+[[https://github.com/jmarsh-gh/sandbox/blob/master/img/score_keeper.png|alt=error]]
+
+Firstly define the CSS class:
+
+```css
+.winner {
+	color: green;
+}
+```
+
+As discussed previously, there is already a condition inside the event listener comparing the newly incremented score against the winning score
+
+```javascript
+if(p2Score === winningScore){
+	gameOver = true;
+}
+``` 
+
+To change a score green, use the Element object method `classList.add` to add .winner to the winning score once it is reached:
+
+```javascript
+p2Button.addEventListener("click", function(){
+	if(!gameOver){
+		p2Score++;
+		if(p2Score === winningScore){
+			p2Display.classList.add("winner");
+			gameOver = true;
+		}
+		p2Display.textContent = p2Score;
+	}
+});
+```
+
+## Reset Button
+
+The reset button needs to achieve the following:
+* Revert p1Score and p2Score back to 0.
+* Revert the displayed scores back to 0.
+* Remove the .winner class from the winning score.
+* Revert gameOver to false.
+
+Firstly the reset button needs to be selected and an event listener created. Remember the reset button was given the id #reset when the HTML was set-up earlier.
+
+```javascript
+var resetButton = document.getElementById("reset");
+
+resetButton.addEventListener("click", function(){
+	
+});
+```
+
+The following code is then added to the event listener to reset everything listed above:
+
+```javascript
+resetButton.addEventListener("click", function(){	
+	p1Score = 0;
+	p2Score = 0;
+	p1Display.textContent = 0;
+	p2Display.textContent = 0;
+	p1Display.classList.remove("winner");
+	p2Display.classList.remove("winner");
+	gameOver = false;
+});
+```
+
+## Variable Winning Score
+
+
+
