@@ -75,7 +75,7 @@ You can view the class being toggled live in the Chrome Developer Console.
 
 ## Related Pages
 
-[[https://developer.mozilla.org/en-US/docs/Web/Events|MDN Events Reference]]
+[[MDN Events Reference|https://developer.mozilla.org/en-US/docs/Web/Events]]
 
 [[Score_Keeper]]
 
