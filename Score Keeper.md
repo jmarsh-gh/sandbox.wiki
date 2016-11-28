@@ -60,7 +60,7 @@ Using a span and an id for each score means one h1 element can be used to create
 
 The `<span>` inside the `<p>` can be selected using `("parent child")` which will be discussed further below.
 
-Now lets write the code.
+Now let's write the code.
 
 ## Updating The Score
 
@@ -240,7 +240,7 @@ numInput.addEventListener("change", function(){
 
 Notice that instead of 'click', this time 'change' is used instead. This means that the user can use the buttons or type directly into the input field. If 'click' was used, only the buttons would work.
 
-Next the displayed winning score inside '<p>Playing to: <span>5</span></p>' needs to be selected.
+Next the displayed winning score inside `<p>Playing to: <span>5</span></p>` needs to be selected.
 
 ```javascript
 var winningScoreDisplay = document.querySelector("p span");
