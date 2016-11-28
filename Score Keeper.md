@@ -8,7 +8,7 @@ See [[DOM Manipulation]] & [[DOM Events]] for an overview of the concepts used i
 
 [[https://github.com/jmarsh-gh/sandbox/blob/master/img/score_keeper.png|alt=error]]
 
-* Create a first to n score keeper
+* Create a "first to n" score keeper
 * Buttons to add one onto each players score
 * When maximum score is reached, player buttons will no longer work
 * Reset button
@@ -58,65 +58,9 @@ Using a span and an id for each score means one h1 element can be used to create
 <h1><span id="p1Display">0</span> to <span id="p2Display">0</span></h1>
 ```
 
-selecting p span
+The `<span>` inside the `<p>` can be selected using `("parent child")` which will be discussed further below.
 
-## Full JS Script
-
-```javascript
-var p1Button = document.querySelector("#p1");
-var p2Button = document.getElementById("p2");
-var resetButton = document.getElementById("reset");
-var p1Display = document.querySelector("#p1Display");
-var p2Display = document.querySelector("#p2Display");
-var numInput = document.querySelector("input");
-var winningScoreDisplay = document.querySelector("p span");
-var p1Score = 0;
-var p2Score = 0;
-var gameOver = false;
-var winningScore = 5;
-
-p1Button.addEventListener("click", function(){
-	if(!gameOver){
-		p1Score++;
-		if(p1Score === winningScore){
-			p1Display.classList.add("winner");
-			gameOver = true;
-		}
-		p1Display.textContent = p1Score;
-	}
-});
-
-p2Button.addEventListener("click", function(){
-	if(!gameOver){
-		p2Score++;
-		if(p2Score === winningScore){
-			p2Display.classList.add("winner");
-			gameOver = true;
-		}
-		p2Display.textContent = p2Score;
-	}
-});
-
-resetButton.addEventListener("click", function(){
-	reset();
-});
-
-function reset(){
-	p1Score = 0;
-	p2Score = 0;
-	p1Display.textContent = 0;
-	p2Display.textContent = 0;
-	p1Display.classList.remove("winner");
-	p2Display.classList.remove("winner");
-	gameOver = false;
-}
-
-numInput.addEventListener("change", function(){
-	winningScoreDisplay.textContent = this.value;
-	winningScore = Number(this.value);
-	reset();
-});
-```
+Now lets write the code.
 
 ## Updating The Score
 
@@ -245,10 +189,10 @@ p2Button.addEventListener("click", function(){
 ## Reset Button
 
 The reset button needs to achieve the following:
-* Revert p1Score and p2Score back to 0.
-* Revert the displayed scores back to 0.
-* Remove the .winner class from the winning score.
-* Revert gameOver to false.
+* Revert p1Score and p2Score back to 0
+* Revert the displayed scores back to 0
+* Remove the .winner class from the winning score
+* Revert gameOver to false
 
 Firstly the reset button needs to be selected and an event listener created. Remember the reset button was given the id #reset when the HTML was set-up earlier.
 
@@ -276,5 +220,146 @@ resetButton.addEventListener("click", function(){
 
 ## Variable Winning Score
 
+When the user changes the number in the input field, it should update the winning score.
 
+First the input field is selected:
+
+```javascript
+var numInput = document.querySelector("input");
+```
+
+There is only one input on the page, so no id is required. [type="number"] can be added to the query selector if more specificity is required.
+
+Next an event listener is added to the input field.
+
+```javascript
+numInput.addEventListener("change", function(){
+	
+});
+```
+
+Notice that instead of 'click', this time 'change' is used instead. This means that the user can use the buttons or type directly into the input field. If 'click' was used, only the buttons would work.
+
+Next the displayed winning score inside '<p>Playing to: <span>5</span></p>' needs to be selected.
+
+```javascript
+var winningScoreDisplay = document.querySelector("p span");
+```
+
+As this is the only `<span>` inside a `<p>` it can be selected using the `("parent child")` method. 
+
+Now the text content of winningScoreDisplay and winningScore itself need to be updated whenever the input field is changed. 
+
+```javascript
+numInput.addEventListener("change", function(){
+	winningScoreDisplay.textContent = numInput.value;
+	winningScore = Number(numInput.value);
+});
+```
+
+The `<input>` element has a property called value which is used to retrieve the user input. It does return a string so `Number()` is used when updating winningScore.
+
+The 'this' keyword can be used inside an event listener to refer to whatever is being listened on. This becomes especially important when using loops to create multiple event listeners so its best to get in the habit. 
+
+The numInput event listener can be refactored slightly.
+
+```javascript
+numInput.addEventListener("change", function(){
+	winningScoreDisplay.textContent = this.value;
+	winningScore = Number(this.value);
+});
+```
+
+It is bad form to change the winning score mid game, so lets reset to zero whenever the winningScore is changed.
+
+Remember that the reset code is inside the resetButton event listener, so some slight refactoring is required. The move all of the reset code into its own function.
+
+```javascript
+function reset(){
+	p1Score = 0;
+	p2Score = 0;
+	p1Display.textContent = 0;
+	p2Display.textContent = 0;
+	p1Display.classList.remove("winner");
+	p2Display.classList.remove("winner");
+	gameOver = false;
+}
+```
+
+Then call the `reset()` function inside the resetButton event listener.
+
+```javascript
+resetButton.addEventListener("click", function(){
+	reset();
+});
+```
+
+Now the `reset()` function can be called inside the numInput event listener so that the game is reset whenever the user changes the winning score.
+
+```javascript
+numInput.addEventListener("change", function(){
+	winningScoreDisplay.textContent = this.value;
+	winningScore = Number(this.value);
+	reset();
+});
+```
+And now it's finished!
+
+## Full JS
+
+```javascript
+var p1Button = document.querySelector("#p1");
+var p2Button = document.getElementById("p2");
+var p1Display = document.querySelector("#p1Display");
+var p2Display = document.querySelector("#p2Display");
+var resetButton = document.getElementById("reset");
+var numInput = document.querySelector("input");
+var winningScoreDisplay = document.querySelector("p span");
+var p1Score = 0;
+var p2Score = 0;
+var gameOver = false;
+var winningScore = 5;
+
+p1Button.addEventListener("click", function(){
+	if(!gameOver){
+		p1Score++;
+		if(p1Score === winningScore){
+			p1Display.classList.add("winner");
+			gameOver = true;
+		}
+		p1Display.textContent = p1Score;
+	}
+});
+
+p2Button.addEventListener("click", function(){
+	if(!gameOver){
+		p2Score++;
+		if(p2Score === winningScore){
+			p2Display.classList.add("winner");
+			gameOver = true;
+		}
+		p2Display.textContent = p2Score;
+	}
+});
+
+resetButton.addEventListener("click", function(){
+	reset();
+});
+
+function reset(){
+	p1Score = 0;
+	p2Score = 0;
+	p1Display.textContent = 0;
+	p2Display.textContent = 0;
+	p1Display.classList.remove("winner");
+	p2Display.classList.remove("winner");
+	gameOver = false;
+}
+
+numInput.addEventListener("change", function(){
+	winningScoreDisplay.textContent = this.value;
+	winningScore = Number(this.value);
+	reset();
+});
+```
 
