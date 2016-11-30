@@ -73,6 +73,84 @@ The predefined CSS class being:
 
 You can view the class being toggled live in the Chrome Developer Console.
 
+## Loops
+
+When selecting multiple elements with the same selector a node list of the selected elements is returned. 
+
+To add an event listener to each of the selected elements a "for" loop is used.
+
+```css
+.done {
+	text-decoration: line-through;
+	opacity: 0.5;
+}
+```
+```javascript
+var lis = document.querySelectorAll("li");
+
+for(var i = 0; i < lis.length; i++){
+	lis[i].addEventListener("click", function(){
+		this.classList.toggle("done");
+	});
+}
+```
+
+A click event listener is added to each li element which toggles the predefined .done class. Note that the "this" keyword is used so that only the li that is clicked will be manipulated.
+
+Remember that while the node list is similar to an array, forEach and the other iterative array methods cannot be used.
+
+
+## The "change" Event Type
+
+The "change" event type is used to listen for any change on a selected element. Rather than waiting for a user click, the code inside the event listener runs whenever a change is detected. This is useful for refreshing elements "live".
+
+Another use is when the selected element has more than one way to interact with it, rather than just click.
+
+```javascript
+numInput.addEventListener("change", function(){
+	winningScoreDisplay.textContent = this.value;
+	winningScore = Number(this.value);
+	reset();
+});
+```
+
+[[https://github.com/jmarsh-gh/sandbox/blob/master/img/num_input.png|alt=error]]
+
+This event listener is used in the scorekeeper application to update the winning score that players play to. The input field has increment buttons that can be clicked and a text field that users can type in manually.
+
+## The "mouseover" & "mouseout" Event Types
+
+The "mouseover" and "mouseout" event types are used to create hover events when the user hovers over an element and when they stop hovering respectively.
+
+They are used as the type paramter of the event listener in the same way as "click" and "change".
+
+```css
+.selected {
+	color: green;
+}
+```
+```javascript
+var lis = document.querySelectorAll("li");
+
+for(var i = 0; i < lis.length; i++){
+	lis[i].addEventListener("mouseover", function(){
+		this.classList.add("selected");
+	});
+
+	lis[i].addEventListener("mouseout", function(){
+		this.classList.remove("selected");
+	});
+}
+```
+
+As described before, a "for" loop is used to add event listeners to all selected li elements. The first listener adds the predefined class .selected when the user hovers over a li element. The second listener removes the .selected class when the user stops hovering over a li element. 
+
+The "this" keyword is used so that only the li element being moused over will be manipulated.
+
+As always it is best practice to create separate CSS classes to be used when manipulating elements rather than changing the styles within the js.
+
+
+
 ## Related Pages
 
 [[MDN Events Reference|https://developer.mozilla.org/en-US/docs/Web/Events]]
