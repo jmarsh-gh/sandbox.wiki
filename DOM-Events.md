@@ -120,9 +120,9 @@ This event listener is used in the scorekeeper application to update the winning
 
 ## The "mouseover" & "mouseout" Event Types
 
-The "mouseover" and "mouseout" event types are used to create hover events when the user hovers over an element and when they stop hovering respectively.
+The "mouseover" and "mouseout" event types are used to create hover events when the user starts and stops hovering over an element respectively.
 
-They are used as the type paramter of the event listener in the same way as "click" and "change".
+They are used as the "type" parameter of the event listener in the same way as "click" and "change".
 
 ```css
 .selected {
