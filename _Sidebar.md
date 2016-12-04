@@ -12,6 +12,10 @@
 
 ## Algorithms
 
+* [[FCC Basic]]
+* [[FCC Intermediate]]
+* [[FCC Advanced]]
+
 ## Cheatsheets
 
 * [[Shortcuts]]
@@ -19,3 +23,4 @@
 ## Projects
 
 * [[Score Keeper]]
+* [[Color Game]]
