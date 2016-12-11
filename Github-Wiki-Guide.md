@@ -83,7 +83,7 @@ Markdown | Less | Pretty
 1 | 2 | 3
 
 
-[intrapage link 1](#Wiki Tips)
-[intrapage link 2](# Wiki Tips)
-[intrapage link 3](#Test_title)
-[intrapage link 4](# Test_title)
+[intrapage link 1](Github-Wiki-Guide#Wiki Tips)
+[intrapage link 2](Github-Wiki-Guide# Wiki Tips)
+[intrapage link 3](Github-Wiki-Guide#Test_title)
+[intrapage link 4](Github-Wiki-Guide# Test_title)
