@@ -17,7 +17,7 @@ Codepen here
 
 ## Basic HTML, CSS & JS
 
-To set up the basic outline of the page, the following need to be set-up:
+To outline of the page requires the following:
 * HTML & CSS for 6 basic squares.
 * Add 6 colors to the squares.
 * Add click listeners to each square.
@@ -47,7 +47,7 @@ Firstly set-up six identical `<div>` with the class .square. Wrap these in a fur
 	</div>
 ```
 
-Next, add the following CSS make equal sized squares:
+Next, add the following CSS to make equal sized squares:
 
 ```css
 .square {

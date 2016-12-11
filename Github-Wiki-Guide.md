@@ -12,6 +12,8 @@ To escape any code (markdown, js and so on) either use a tab or 4 spaces.
 
     [[https://github.com/jmarsh-gh/sandbox/blob/master/img/img_name.png|alt=error]]
 
+# Test_title
+
 ### To add syntax highlighted code:
 
     ```javascript
@@ -79,3 +81,9 @@ Markdown | Less | Pretty
 --- | --- | ---
 *Still* | `renders` | **nicely**
 1 | 2 | 3
+
+
+[intrapage link 1](#Wiki Tips)
+[intrapage link 2](# Wiki Tips)
+[intrapage link 3](#Test_title)
+[intrapage link 4](# Test_title)
