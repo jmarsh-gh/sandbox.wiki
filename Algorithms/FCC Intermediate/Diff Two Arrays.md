@@ -65,7 +65,7 @@ So to find any elements in arr1 that are not present in arr2, we need to do the 
 	var newArr1 = arr2.filter(callBack);
 ```
 
-This runs each element of arr2 through callBack() which in turn compares that element to each element of arr2. If there is any match, callBack() returns false and that element of arr1 is not included in the new "filtered" array newArr1.
+This runs each element of arr2 through callBack() which in turn compares that element to each element of arr1. If there is a match, callBack() returns false and that element of arr1 is not included in newArr1 (the new "filtered" array).
 
 If none of the elements of arr1 match the element fed to callBack() then it returns true and that element is included in newArr1. So in our example:
 
