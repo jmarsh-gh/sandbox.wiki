@@ -39,6 +39,38 @@ function sumAll(arr) {
 	console.log(sumAll([1, 4]));
 ```
 
-This solution uses the Math.min(), Math.max() and Array.push() to create an array with the range of intergers.
+This solution uses the Math.min(), Math.max() and Array.push() methods to create an array with the range of intergers.
 
-It then uses the Array.reduce() method to sum all the numbers in the range to a single value.
+It then uses the Array.reduce() method to sum all the numbers in the range to a single value. Array.reduce() uses a callback function to work through an array and perform calculations on the elements. The call back function can take multiple arguments.
+
+The first two arguments are running total and current value. By returning a + b, we are adding each element of the array to the running total. This creates a sum of all the numbers in the array.
+
+##Refactoring My First Solution
+
+In the first solution we used bracket notation when calculating the max and min. This is because Math.max() and Math.min() cannot directly take an array. They can however accept an array when using the spread operator (...). Like this;
+
+```javascript
+	var min = Math.min(...arr);
+	var max = Math.max(...arr);
+```
+
+Next, the callback function can be written directly as an argument when Array.reduce() is called. Using an ES6 arrow function;
+
+```javascript
+	return myArr.reduce((a,b) => a + b);
+```
+
+The final refactored solution looks like this;
+
+```javascript
+	function sumAll(arr) {
+		var min = Math.min(...arr);
+		var max = Math.max(...arr);
+		var myArr = [];
+		for(var x = max; x >= min; x--){
+			myArr.push(x);
+		}
+		return myArr.reduce((a,b) => a + b);
+	}
+	console.log(sumAll([1, 4]));
+```
