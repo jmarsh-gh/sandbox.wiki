@@ -1,1 +1,3 @@
 [[Sum all Numbers in a Range|Sum all Numbers in a Range]]
+
+[[Diff Two Arrays|Diff Two Arrays]]
