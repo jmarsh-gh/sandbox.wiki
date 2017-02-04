@@ -47,14 +47,18 @@ The first two arguments are running total and current value. By returning a + b,
 
 ##Refactoring My First Solution
 
-In the first solution we used bracket notation when calculating the max and min. This is because Math.max() and Math.min() cannot directly take an array. They can however accept an array when using the spread operator (...). Like this;
+In the first solution we used bracket notation when calculating the max and min. This is because Math.max() and Math.min() cannot directly take an array. They can however accept an array when using the spread operator (...) 
+
+Like this;
 
 ```javascript
 	var min = Math.min(...arr);
 	var max = Math.max(...arr);
 ```
 
-Next, the callback function can be written directly as an argument when Array.reduce() is called. Using an ES6 arrow function;
+Next, the callback function can be written directly as an argument when Array.reduce() is called.
+
+Using an ES6 arrow function;
 
 ```javascript
 	return myArr.reduce((a,b) => a + b);
@@ -74,3 +78,34 @@ The final refactored solution looks like this;
 	}
 	console.log(sumAll([1, 4]));
 ```
+
+## Recursive Solution
+
+```javascript
+	function sumAll(arr) {
+  		arr.sort((a,b) => a - b); 
+		if(arr[1] == arr[0]){
+			return arr[0];
+		}
+		return arr[1] + sumAll([arr[0], arr[1]-1]); 
+	}
+	console.log(sumAll([4, 1]));
+```
+
+This solution uses recursion to sum the range. 
+
+The Array.sort() method is used to put the argument array into numerical order. Remember that by default Array.sort() orders the result by the unicode value of the first digit (this sorts strings alphabetically). A compare function can be given to Array.sort() as an argument to modify how it sorts arguments. Returning a-b sorts numbers ascending (see FCC Basic - Return Largest Numbers in Array).
+
+The recursive case repeatedly calls sumAll() with the highest number in the array decremented by 1. It adds the result of the recursive call to the current highest number in the array. In the example above, sumAll is called with the following arrays:
+
+[[https://github.com/jmarsh-gh/sandbox/blob/master/img/range_stack.png|alt=error]]
+
+The base case compares max to min until they are equal, at which point it returns the min and the function call ends.
+
+The stack looks like this:
+
+sumAll([1,4]) = 
+4 + sumAll([1,3]) =
+4 + 3 + sumAll([1,2]) = 
+4 + 3 + 2 + sumAll([1,1]) = 
+4 + 3 + 2 + 1 = 10
