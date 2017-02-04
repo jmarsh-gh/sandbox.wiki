@@ -94,7 +94,7 @@ The final refactored solution looks like this;
 
 This solution uses recursion to sum the range. 
 
-The Array.sort() method is used to put the argument array into numerical order. Remember that by default Array.sort() orders the result by the unicode value of the first digit (this sorts strings alphabetically). A compare function can be given to Array.sort() as an argument to modify how it sorts arguments. Returning a-b sorts numbers ascending (see FCC Basic - Return Largest Numbers in Array).
+The Array.sort() method is used to put arr into numerical order. By default Array.sort() orders the results by value of the first digit/character (sorts alphabetically). A compare function modifies the comparison, returning a-b sorts numbers ascending (see FCC Basic - Return Largest Numbers in Array).
 
 The recursive case repeatedly calls sumAll() with the highest number in the array decremented by 1. It adds the result of the recursive call to the current highest number in the array. In the example above, sumAll is called with the following arrays:
 
@@ -114,3 +114,23 @@ sumAll([1,4]) =
 
 4 + 3 + 2 + 1 = 10
 
+## Wiki Solution
+
+```javascript
+	function sumAll(arr) {
+		var sum = 0;
+		for (var i = Math.min(...arr); i <= Math.max(...arr); i++){
+			sum += i;
+		}
+		return sum;
+	}
+	console.log(sumAll([1, 4]));
+```
+
+This solution uses a FOR loop to add each integer of the range together. 
+
+The increment variable is initialised as the min value of arr (using the spread operator discussed above).
+
+The test condition is set to the max value of arr. 
+
+Each loop the current value of i is added to sum until Math.max(...arr) is reached. Remember that sum += i is the same as sum = sum + i.

@@ -1,0 +1,1 @@
+[[Sum all Numbers in a Range|Sum all Numbers in a Range]]
