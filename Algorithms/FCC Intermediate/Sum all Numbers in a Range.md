@@ -104,8 +104,13 @@ The base case compares max to min until they are equal, at which point it return
 
 The stack looks like this:
 
-sumAll([1,4]) = 
+sumAll([1,4]) =
+
 4 + sumAll([1,3]) =
+
 4 + 3 + sumAll([1,2]) = 
+
 4 + 3 + 2 + sumAll([1,1]) = 
+
 4 + 3 + 2 + 1 = 10
+
