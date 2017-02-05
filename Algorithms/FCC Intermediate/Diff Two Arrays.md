@@ -113,7 +113,112 @@ Finally we need to join newArr1 with newArr2 to create the final array containin
 
 ## My Solution Refactored
 
+The above solution has two callback functions. This is useful to demonstrate that each array has to be filtered against the other, but the code isn't DRY.
 
+We need to make the callback function array agnostic; it needs to be able to take an array as an argument rather than use a named array within the code block.
+
+The Array.filter() method can take an optional second argument call thisValue. Note, the first argument is the call back function which itself automatically feeds value, index and array (these do not have to be named when calling, the filter() method does it for you).
+
+The thisValue argument can be called inside the function using "this". Like so:
+
+```javascript
+	function callBack(value){
+  		for(var x in this){
+  			if(this[x] == value){
+  				return false;
+  			} 
+  		}
+  		return true;
+  	}
+
+  	var newArr1 = arr2.filter(callBack, arr1);
+  	var newArr2 = arr1.filter(callBack, arr2);
+```
+
+In the first call "this" represents arr1 and it is used in the FOR/IN loop to compare each value of arr1 to the current "value" of arr2 fed to the function by the filter method.
+
+We can remove the variables and call filter() directly in the return statements allong with concat():
+
+```javascript
+	function diffArray(arr1, arr2) {
+		function callBack(value){
+  			for(var x in this){
+  				if(this[x] == value){
+  					return false;
+  				} 
+  			}
+  			return true;
+  		}
+  		return arr2.filter(callBack, arr1).concat(arr1.filter(callBack, arr2));
+	}
+	console.log(diffArray([1, 2, 3, 5], [1, 2, 3, 4, 5]));	
+```
+
+## Wiki Solution
+
+The basic wiki solution uses a indexOf() in two FOR loops to compare each array. Any element that returns -1 (no index) is pushed to newArr.
+
+```javascript
+	function diffArray(arr1, arr2) {
+	  var newArr = [];
+	  // Looping through arr1 to find elements that do not exist in arr2  
+	  for (var i = 0; i < arr1.length; i++) {
+	    if (arr2.indexOf(arr1[i]) === -1){
+	      // Pushing the unique to arr1 elements to the newArr
+	      newArr.push(arr1[i]);
+	    }
+	  }
+	  // Looping through arr2 to find elements that do not exist in arr1
+	  for (var j = 0; j < arr2.length; j++) {
+	    if (arr1.indexOf(arr2[j]) === -1){
+	      // Pushing the unique to arr2 elements to the newArr    
+	      newArr.push(arr2[j]);
+	    }
+	  }
+
+	  return newArr;
+	}
+
+	diffArray([1, 2, 3, 5], [1, 2, 3, 4, 5]);
+```
+
+The advanced solution uses Array.includes() to compare the arrays. The includes() method determines whether an array includes a certain element, returning true or false as appropriate.
+
+```javascript
+function diffArray(arr1, arr2) {
+    return arr1.filter(el => !arr2.includes(el)).concat(arr2.filter(el => !arr1.includes(el)))
+}
+
+diffArray([1, 2, 3, 5], [1, 2, 3, 4, 5]);
+```
+
+This one liner looks more complicated than it is, the ES6 arrow functions in particular. To break it down:
+
+```javascript
+	arr1.filter(el => !arr2.includes(el))
+```
+
+The Array.filter() callback function is written directly in the parenthesis. "el" is the argument or value of arr1 being fed to the function by filter(). 
+
+arr2.includes(el) checks el against each element of arr2 and returns true if there is a match. We want to keep only the differences so we need to return true if there is no match, so the ! is used.
+
+To visualise this easier we can separate out the callback function from the filter() and used thisValue again:
+
+```javascript
+	function diffArray(arr1, arr2) {
+		function callBack(el){
+  			return !this.includes(el);
+  		}
+
+	    return arr1.filter(callBack, arr2).concat(arr2.filter(callBack, arr1));
+	}
+
+	console.log(diffArray([1, 2, 3, 5], [1, 2, 3, 4, 5]));
+```
+
+callBack only returns true when "el" is not included in the array currently represented by "this".
+
+In summary the advanced solution replaces my FOR/IN loop with Array.includes() then writes the callBack function as an arrow function directly in the filter() call. Very nice!
 
 
 
