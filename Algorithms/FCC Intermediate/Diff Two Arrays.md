@@ -200,9 +200,9 @@ This one liner looks more complicated than it is, the ES6 arrow functions in par
 
 The Array.filter() callback function is written directly in the parenthesis. "el" is the argument or value of arr1 being fed to the function by filter(). 
 
-arr2.includes(el) checks el against each element of arr2 and returns true if there is a match. We want to keep only the differences so we need to return true if there is no match, so the ! is used.
+arr2.includes(el) checks "el" against each element of arr2 and returns true if there is a match. We want to keep only the differences, so we need to return true if there is no match, so the ! is used.
 
-To visualise this easier we can separate out the callback function from the filter() and used thisValue again:
+To visualise this easier, we can separate out the callback function from the filter() and use thisValue again:
 
 ```javascript
 	function diffArray(arr1, arr2) {
