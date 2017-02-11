@@ -58,10 +58,10 @@ We can then use the place within the number to be converted and the value at tha
 
 ```javascript
 	var arr = 	[
-			["I", "II","III","IV","V","VI","VII","VIII","IX"],
-			["X","XX","XXX","XL","L","LX","LXX","LXXX","XC"],
-			["C","CC","CCC","CD","D","DC","DCC","DCCC","CM"],
-			];
+				["I", "II","III","IV","V","VI","VII","VIII","IX"],
+				["X","XX","XXX","XL","L","LX","LXX","LXXX","XC"],
+				["C","CC","CCC","CD","D","DC","DCC","DCCC","CM"],
+				];
 ```
 
 For example, the hundreds pull from index two, the tens from index 1 and 0-9 from index 0. So 543 needs to take: 
@@ -161,6 +161,26 @@ The "" argument means elements of numeralsArr will be joined with nothing betwee
 }
 convertToRoman(36);
 ```
+
+We start off by creating two arrays with default conversion with matching indices. These are called decimalValue and romanNumeral. So decimalValue[0] is 1000 which is "M" which is romanNumeral[0]
+
+We also create an empty string variable, romanized, which will house the final roman number.
+
+Using a FOR loop, we loop through the indicies of the decimalValue array. The while loop inside continues to run as long the value at the current index will fit into num. For example, if the number being tested is > 1000, then:
+
+```javascript
+	(decimalValue[index] <= num) // True 
+````
+
+Next, the code inside the WHILE loop runs, we add the corresponding roman numeral ("M") using romanNumeral[index] to romanized and decrease num by the decimal equivalent (in this case 1000). 
+
+If num is still > 1000 the WHILE loop will run again adding another "M", otherwise the FOR loop runs again, this time with decimalValue[1] or 900.
+
+Finally, we return the value of romanized.
+
+In our example of 10543, the WHILE loop will run 10 times for decimalValue[0], 1 time for decimalValue[2], 1 time for decimalValue[7], and 3 times for decimalValue[12] resulting in "MMMMMMMMMMDXLIII" as before.
+    
+
 
 
 
