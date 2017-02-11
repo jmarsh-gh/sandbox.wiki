@@ -6,9 +6,9 @@ Convert the given number into a roman numeral.
 
 All roman numerals answers should be provided in upper-case.
 
-Hint:
+[[http://www.mathsisfun.com/roman-numerals.html|Roman Numerals]]
 
-	[[http://www.mathsisfun.com/roman-numerals.html|Roman Numerals]]
+Hint:
 
     Array.prototype.splice()
 
