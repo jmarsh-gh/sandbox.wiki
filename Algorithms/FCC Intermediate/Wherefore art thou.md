@@ -22,7 +22,7 @@ For example, if the first argument is [{ first: "Romeo", last: "Montague" }, { f
 
 Hint:
 
-	Global Object
+		Global Object
 
     Object.prototype.hasOwnProperty()
 
