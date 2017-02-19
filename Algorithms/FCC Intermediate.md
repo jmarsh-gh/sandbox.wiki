@@ -6,3 +6,7 @@
 
 [[Wherefore art thou|Wherefore art thou]]
 
+[[Pig Latin|Pig Latin]]
+
+[[DNA Pairing|DNA Pairing]]
+
