@@ -8,7 +8,11 @@ Base pairs are a pair of AT and CG. Match the missing element to the provided ch
 
 Return the provided character as the first element in each array.
 
-For example, for the input GCG, return [["G", "C"], ["C","G"],["G", "C"]]
+For example, for the input GCG, return 
+
+```javascript
+  [["G", "C"], ["C","G"],["G", "C"]]
+```
 
 The character and its pair are paired up in an array, and all the arrays are grouped into one encapsulating array.
 
@@ -24,9 +28,9 @@ The character and its pair are paired up in an array, and all the arrays are gro
 
 Hint:
 
-		    Array.prototype.push()
+		  Array.prototype.push()
 
-        String.prototype.split()
+      String.prototype.split()
 
 
 ## My Solution

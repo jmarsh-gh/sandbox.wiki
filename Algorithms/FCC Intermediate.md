@@ -6,7 +6,15 @@
 
 [[Wherefore art thou|Wherefore art thou]]
 
+[[Search and Replace|Search and Replace]]
+
 [[Pig Latin|Pig Latin]]
 
 [[DNA Pairing|DNA Pairing]]
+
+[[Missing Letters|Missing Letters]]
+
+[[Boo Who|Boo Who]]
+
+[[Sorted Union|Sorted Union]]
 
