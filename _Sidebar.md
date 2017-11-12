@@ -22,5 +22,6 @@
 
 ## Projects
 
+* [[Project List]]
 * [[Score Keeper]]
 * [[Color Game]]
