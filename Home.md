@@ -7,6 +7,8 @@
 
 ## JAVASCRIPT
 
+[[Array Methods]]
+
 ## BOOTSTRAP
 
 ## GIT

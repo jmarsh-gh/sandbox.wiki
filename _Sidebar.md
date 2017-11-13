@@ -2,6 +2,7 @@
 
 ## Javascript
 
+* [[Array Methods]]
 * [[DOM|DOM]]
 * [[DOM Manipulation]]
 * [[DOM Events]]
