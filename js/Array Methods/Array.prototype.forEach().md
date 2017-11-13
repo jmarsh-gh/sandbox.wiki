@@ -17,8 +17,9 @@ The forEach() array method executes a callback function on each element of an ar
 	// Cricket  
 	// Waitress
 ```
-</br>
-</br>
+  
+  
+
 
 
 
