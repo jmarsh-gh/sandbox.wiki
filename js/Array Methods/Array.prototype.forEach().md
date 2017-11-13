@@ -17,7 +17,8 @@ The forEach() array method executes a callback function on each element of an ar
 	// Cricket  
 	// Waitress
 ```
-
+</br>
+</br>
 
 
 
@@ -34,7 +35,8 @@ The callback function can be written using ES6 arrow functions.
 	// Cricket  
 	// Waitress
 ```
-
+</br>
+</br>
 
 
 
@@ -42,13 +44,16 @@ The method does not modify the array upon which it is called and does not return
 
 The callback function takes three parameters:
 
-currentValue
+currentValue:
+
     The value of the current element being processed in the array.
 
-index
+index:
+
     The index of the current element being processed in the array.
 
-array
+array:
+
     The array that forEach() is being applied to. 
 
 These parameter names are just placeholders and can be changed. However the arguments fed to the callback function will be the same.
@@ -69,7 +74,8 @@ These parameter names are just placeholders and can be changed. However the argu
 	// Cricket is at index:5 of Array [ "Dennis", "Charlie", "Mac", "Frank", "Dee", "Cricket", "Waitress" ] 
 	// Waitress is at index:6 of Array [ "Dennis", "Charlie", "Mac", "Frank", "Dee", "Cricket", "Waitress" ]
 ```
-
+</br>
+</br>
 
 
 
@@ -89,7 +95,8 @@ In this example, forEach is being using to push to the first character of each e
 	// [ "D", "C", "M", "F", "D", "C", "W" ]
 
 ```
-
+</br>
+</br>
 
 
 
@@ -104,7 +111,8 @@ Or the same example but using an arrow function:
 	console.log(sunnyInitials);
 	// [ "D", "C", "M", "F", "D", "C", "W" ]
 ```
-
+</br>
+</br>
 
 
 
