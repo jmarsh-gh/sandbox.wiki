@@ -84,6 +84,7 @@ Markdown | Less | Pretty
 
 
 [intrapage link 1](Github-Wiki-Guide#Wiki Tips)
+
 [intrapage link 2](Github-Wiki-Guide# Wiki Tips)
 [intrapage link 3](Github-Wiki-Guide#Test_title)
 [intrapage link 4](Github-Wiki-Guide# Test_title)
