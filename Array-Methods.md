@@ -1,5 +1,7 @@
 # Array Methods
 
+Example array used in each page.
+
 ```javascript
 	var sunny = ["Dennis", "Charlie", "Mac", "Frank", "Dee", "Cricket", "Waitress"];
 ```
