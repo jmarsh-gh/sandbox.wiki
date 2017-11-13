@@ -28,7 +28,7 @@ This can be refactored using an arrow function:
 
 ```
 
-Another example using a reusable function:
+Another example, this time using a reusable function:
 
 ```javascript
 	var sunny = ["Dennis", "Charlie", "Mac", "Frank", "Dee", "Cricket", "Waitress"];
