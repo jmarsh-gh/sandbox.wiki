@@ -1,5 +1,6 @@
 # My Wiki
 
+## FAQ / How Do I?
 
 ## HTML
 
